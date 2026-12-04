@@ -23,6 +23,36 @@ Setiap penghapusan langsung disimpan ke file JSON. Jika setelah penghapusan data
 4. Tamplkan Rekap Nilai: Menampilkan daftar bernomor berisi nama, total nilai, dan grade seluruh mahasiswa yang sudah diinput.
 5. Keluar: Menampilkan daftar bernomor berisi nama, total nilai, dan grade seluruh mahasiswa yang sudah diinput.
 
+Alur Proses Bisnis:
+1. Pencatatan Nilai Mahasiswa
+Dosen memilih aktivitas input data.
+Sistem menanyakan jumlah mahasiswa yang akan diinput.
+Dosen memasukkan jumlah. Sistem memeriksa bahwa jumlah berupa angka dan memenuhi batas minimal. Jika tidak, dosen diminta mengulang.
+Untuk setiap mahasiswa, dosen memasukkan nama, dua nilai tugas, nilai UTS, dan nilai UAS. Sistem memeriksa setiap input dan meminta pengulangan jika tidak valid.
+Sistem menghitung rata-rata tugas, total nilai, dan grade.
+Sistem menyimpan data dan menampilkan hasil penilaian mahasiswa tersebut.
+Langkah 4 sampai 6 diulang sampai seluruh mahasiswa sesuai jumlah yang dimasukkan selesai dicatat.
+2. Perubahan Nilai Mahasiswa
+Dosen memilih aktivitas edit nilai.
+Sistem menampilkan rekap mahasiswa.
+Dosen memilih nomor mahasiswa.
+Dosen memilih nilai yang diubah: nilai tugas, UTS, UAS, atau semua nilai.
+Dosen memasukkan nilai baru. Nilai yang tidak dipilih tetap memakai nilai lama.
+Sistem menghitung ulang total nilai dan grade, lalu menyimpan perubahan.
+3. Penghapusan Data Mahasiswa
+Dosen memilih aktivitas hapus data.
+Dosen memilih jenis penghapusan:
+Hapus satu mahasiswa: dosen memilih nomor dari rekap, lalu sistem menghapus data tersebut.
+Hapus semua data: sistem meminta konfirmasi. Jika dosen menyetujui, seluruh data dihapus. Jika tidak, penghapusan dibatalkan.
+Sistem menyimpan kondisi data terbaru.
+Jika data setelah penghapusan kurang dari 5, penambahan berikutnya diminta hingga total kembali mencapai 5.
+4. Melihat Rekap Nilai
+Dosen memilih aktivitas tampilkan rekap.
+Sistem menampilkan daftar bernomor berisi nama, total nilai, dan grade seluruh mahasiswa.
+5. Mengakhiri Program
+Dosen memilih keluar.
+Sistem menghentikan program. Data tetap tersimpan dan dimuat kembali otomatis saat program dijalankan lagi.
+
 Penanganan Kesalahan:
 
 1. Jika memilih menu di luar angka 1-5, sistem menampilkan pesan "Pilihan tidak valid. Masukkan angka 1-5." lalu menampilkan menu kembali.
