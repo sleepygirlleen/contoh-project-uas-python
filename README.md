@@ -16,6 +16,24 @@ Kemudian, setelah dilakukan penginputan sistem dapat menghitung nilai akhir seca
 Sistem menampilkan 5 pilihan menu diantaranya ada:
 1. Input Data Mahasiswa: Menambahkan data mahasiswa berupa nama, dua nilai tugas, nilai UTS, dan nilai UAS. Sistem langsung menghitung total nilai dan grade, lalu menampilkan hasil penilaian. Jumlah mahasiswa maksimal 5. Setelah satu mahasiswa selesai diinput, sistem menanyakan apakah ingin lanjut ke mahasiswa berikutnya (jawab "y" atau "ya" untuk lanjut).
 2. Edit Nilai Mahasiswa: Mengubah nilai mahasiswa yang sudah diinput. Pengguna memilih nomor mahasiswa dari rekap, lalu memasukkan ulang nilai tugas, UTS, dan UAS. Nama mahasiswa tidak dapat diubah. Total nilai dan grade dihitung ulang otomatis.
-3. Hapus Data Mahasiswa: Menghapus data mahasiswa berdasarkan nomor yang dipilih dari rekap. Setelah dihapus, slot yang kosong dapat diisi kembali lewat menu Input Data Mahasiswa.
+3. Hapus Data Mahasiswa: Sistem menampilkan 2 pilihan penghapusan:
+a. Hapus salah satu data mahasiswa: pengguna memilih nomor mahasiswa dari rekap, lalu data tersebut dihapus.
+b. Hapus semua data mahasiswa (Clear All): sistem meminta konfirmasi terlebih dahulu (jawab "y" atau "ya" untuk melanjutkan). Jika dibatalkan, tidak ada data yang dihapus.
+Setiap penghapusan langsung disimpan ke file JSON. Jika setelah penghapusan data kurang dari 5, pada input berikutnya sistem meminta pengguna menambah data hingga total kembali mencapai 5.
 4. Tamplkan Rekap Nilai: Menampilkan daftar bernomor berisi nama, total nilai, dan grade seluruh mahasiswa yang sudah diinput.
 5. Keluar: Menampilkan daftar bernomor berisi nama, total nilai, dan grade seluruh mahasiswa yang sudah diinput.
+
+Penanganan Kesalahan:
+
+1. Jika memilih menu di luar angka 1-5, sistem menampilkan pesan "Pilihan tidak valid. Masukkan angka 1-5." lalu menampilkan menu kembali.
+2. Jika jumlah mahasiswa yang diinput bukan angka, sistem menampilkan pesan "Input harus berupa angka! Silakan masukkan kembali." dan meminta input diulang.
+3. Jika jumlah mahasiswa yang diinput kurang dari batas minimal, sistem menampilkan pesan "Jumlah minimal ... mahasiswa! Silakan masukkan kembali." dan meminta input diulang.
+4. Jika nama kosong, sistem menampilkan pesan "Nama tidak boleh kosong! Silakan masukkan kembali."
+5. Jika nama mengandung angka atau simbol, sistem menampilkan pesan "Nama hanya boleh berisi huruf dan spasi! Silakan masukkan kembali."
+6. Jika nilai tugas, UTS, atau UAS bukan angka, sistem menampilkan pesan "Input harus berupa angka! Silakan masukkan kembali." dan meminta input diulang sampai valid.
+7. Jika nomor mahasiswa yang dipilih saat edit atau hapus di luar rentang, sistem menampilkan pesan "Nomor mahasiswa tidak valid."
+8. Jika nomor mahasiswa saat edit atau hapus bukan angka, sistem menampilkan pesan kesalahan dan kembali ke menu utama.
+9. Jika pilihan opsi edit bukan 1-4, sistem menampilkan pesan "Pilihan tidak valid. Edit dibatalkan." dan data tidak berubah.
+10. Jika pilihan jenis penghapusan bukan 1 atau 2, sistem menampilkan pesan "Pilihan tidak valid."
+11. Jika data masih kosong saat memilih edit, hapus, atau rekap, sistem memberi pemberitahuan agar pengguna menginput data mahasiswa terlebih dahulu.
+Jika file JSON gagal dibaca atau ditulis, sistem menampilkan pesan kesalahan ("Gagal memuat data lama" atau "Gagal menyimpan data ke file") dan program tetap berjalan. Jika gagal dibaca, program dimulai dengan data kosong.
